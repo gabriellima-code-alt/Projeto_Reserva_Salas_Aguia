@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Estatísticas - Sistema Águia</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Estilos Customizados -->
+    <style>
+        :root {
+            --azul-escuro: #002366;
+            --azul-claro: #003399;
+            --branco: #ffffff;
+        }
+        body {
+            background-color: #f4f7f6;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        header {
+            background-color: var(--azul-escuro);
+            padding: 15px 0;
+            color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+        .logo-aguia {
+            height: 40px;
+            margin-right: 10px;
+        }
+        .nav-link-custom {
+            color: white;
+            text-decoration: none;
+            margin-left: 15px;
+            padding: 8px 15px;
+            border: 1px solid white;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+        .nav-link-custom:hover {
+            background-color: white;
+            color: var(--azul-escuro);
+        }
+        .card-ia {
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .card-header-ia {
+            background-color: var(--azul-escuro);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+            font-weight: bold;
+        }
+        .insight-box {
+            background-color: #e7f1ff;
+            border-left: 5px solid var(--azul-escuro);
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .badge-count {
+            background-color: var(--azul-escuro);
+            color: white;
+        }
+    </style>
+  </head>
+  <body>
+    <!-- Cabeçalho Responsivo -->
+    <header>
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <div class="d-flex align-items-center mb-3 mb-md-0">
+                <img src="{{ url_for('static', filename='img/logo_aguia.png') }}" alt="Logo" class="logo-aguia">
+                <h1 class="h3 mb-0">Sistema Águia - Estatísticas</h1>
+            </div>
+            <div class="d-flex flex-wrap justify-content-center">
+                <span class="me-3 d-none d-sm-inline"><i class="bi bi-person"></i> {{ nome }}</span>
+                <a href="/home" class="nav-link-custom mb-2 mb-sm-0"><i class="bi bi-house"></i> Início</a>
+                <a href="/meus-agendamentos" class="nav-link-custom mb-2 mb-sm-0"><i class="bi bi-list-check"></i> Reservas</a>
+                <a href="/sair" class="nav-link-custom mb-2 mb-sm-0"><i class="bi bi-door-open"></i> Sair</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row">
+            <!-- Coluna de Insights da IA -->
+            <div class="col-12 mb-4">
+                <div class="card card-ia">
+                    <div class="card-header card-header-ia">
+                        <i class="bi bi-robot"></i> Insights da Inteligência Águia
+                    </div>
+                    <div class="card-body">
+                        {% if insights %}
+                            {% for insight in insights %}
+                                <div class="insight-box">
+                                    <i class="bi bi-lightbulb text-warning"></i> {{ insight | safe }}
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-muted">Aguardando mais dados para gerar insights precisos.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna de Turnos -->
+            <div class="col-md-6">
+                <div class="card card-ia">
+                    <div class="card-header card-header-ia">
+                        <i class="bi bi-clock-history"></i> Análise de Turnos (Pico vs Ocioso)
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            {% for t in turnos %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span><i class="bi bi-sun"></i> {{ t.turno }}</span>
+                                <span class="badge badge-count rounded-pill">{{ t.total }} reservas</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coluna de Salas -->
+            <div class="col-md-6">
+                <div class="card card-ia">
+                    <div class="card-header card-header-ia">
+                        <i class="bi bi-building"></i> Salas Mais Utilizadas
+                    </div>
+                    <div class="card-body">
+                        <ul class="list-group list-group-flush">
+                            {% for s in salas %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span><i class="bi bi-door-closed"></i> {{ s.sala }}</span>
+                                <span class="badge badge-count rounded-pill">{{ s.total }} vezes</span>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabela de Professores -->
+            <div class="col-12 mt-4">
+                <div class="card card-ia">
+                    <div class="card-header card-header-ia">
+                        <i class="bi bi-people"></i> Professores e Atividade
+                    </div>
+                    <div class="card-body table-responsive">
+                        <table class="table table-hover">
+                            <thead class="table-light">
+                                <tr>
+                                    <th><i class="bi bi-person-badge"></i> Professor</th>
+                                    <th><i class="bi bi-hash"></i> Total de Reservas</th>
+                                    <th><i class="bi bi-activity"></i> Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for p in professores %}
+                                <tr>
+                                    <td>{{ p.professor }}</td>
+                                    <td>{{ p.total }}</td>
+                                    <td><span class="badge bg-success">Ativo</span></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

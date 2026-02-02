@@ -1,0 +1,14 @@
+Flask==3.0.2
+Flask-SQLAlchemy==3.1.1
+Flask-Login==0.6.3
+SQLAlchemy==2.0.27
+Werkzeug==3.0.1
+
+
+
+## py -m venv venv
+## set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+## venv\Scripts\activate
+## py -m pip install -r requirements.txt
+## Depois do Update
+## pip install --upgrade sqlalchemy flask-sqlalchemy

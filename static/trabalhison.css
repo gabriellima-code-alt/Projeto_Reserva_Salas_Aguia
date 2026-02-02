@@ -1,0 +1,147 @@
+/* 
+   ESTILOS GERAIS DO SISTEMA ÁGUIA 
+   Utilizando Bootstrap 5 como base e customizações para o visual solicitado.
+*/
+
+:root {
+    --azul-aguia-escuro: #4c699f; /* Azul Marinho Profundo */
+    --azul-aguia-hover: #466ebe;
+    --branco-neve: #f8f9fa;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 0;
+}
+
+/* Cabeçalho fixo e responsivo */
+header {
+    background-color: var(--azul-aguia-escuro);
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    top: 0;
+    z-index: 1000;
+    position: sticky;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap; /* Permite quebra em telas pequenas */
+}
+
+.h1 h1 {
+    color: white;
+    font-size: 1.6rem;
+    margin: 0;
+    font-weight: bold;
+}
+
+.agendamentos {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Botões customizados baseados no Bootstrap */
+.btn-outline-light:hover {
+    background-color: white;
+    color: var(--azul-aguia-escuro) !important;
+}
+
+/* Container principal para os cards */
+.disponibilidade {
+    padding: 0 15px;
+}
+
+.disponibilidade .card {
+    width: 100%;
+    max-width: 1100px;
+    margin: 20px auto;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+/* Ajustes de layout para o formulário de busca (Responsivo) */
+.card-body {
+    padding: 2rem;
+}
+
+/* Removendo posicionamentos relativos fixos para garantir responsividade */
+.data, .select, .btn-primary {
+    position: static !important;
+    width: 100% !important;
+    margin-left: 0 !important;
+    margin-bottom: 15px;
+}
+
+/* Estilo da Tabela de Salas */
+.table-container {
+    overflow-x: auto; /* Permite scroll horizontal em celulares */
+    max-width: 1100px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+.table {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.table thead th {
+    background-color: var(--azul-aguia-escuro);
+    color: white;
+    padding: 15px;
+    border: none;
+}
+
+.table tbody td {
+    padding: 12px 15px;
+    vertical-align: middle;
+}
+
+/* Efeito de zebra suave */
+.table tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Botão de ação principal */
+.btn-primary {
+    background-color: var(--azul-aguia-escuro);
+    border-color: var(--azul-aguia-escuro);
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: var(--azul-aguia-hover);
+    border-color: var(--azul-aguia-hover);
+    transform: translateY(-2px);
+}
+
+/* Media Queries para Celulares */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .h1 h1 {
+        font-size: 1.3rem;
+    }
+    
+    .agendamentos {
+        flex-direction: column;
+        width: 100%;
+    }
+    
+    .agendamentos a {
+        width: 100%;
+        margin-right: 0 !important;
+    }
+}

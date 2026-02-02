@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <!-- 
+        PÁGINA DE CADASTRO - SISTEMA ÁGUIA
+        Permite que novos professores se registrem no sistema.
+    -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cadastro - Sistema Águia</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <style>
+        :root {
+            --azul-aguia-escuro: #002366;
+        }
+        body {
+            background: linear-gradient(135deg, var(--azul-aguia-escuro) 0%, #0044cc 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .register-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 450px;
+        }
+        .btn-primary {
+            background-color: var(--azul-aguia-escuro);
+            border: none;
+        }
+        .btn-primary:hover {
+            background-color: #001a4d;
+        }
+        .logo-text {
+            color: var(--azul-aguia-escuro);
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        .logo-img {
+            height: 60px;
+            margin-bottom: 10px;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="register-card">
+        <div class="logo-text">
+            <img src="{{ url_for('static', filename='img/logo_aguia.png') }}" alt="Logo Águia" class="logo-img">
+            <h1 class="h3">Sistema Águia</h1>
+            <p class="text-muted small">Crie sua conta de acesso</p>
+        </div>
+
+        <form action="/cadastro" method="POST">
+            <div class="mb-3">
+                <label for="nome" class="form-label"><i class="bi bi-person"></i> Nome Completo</label>
+                <input type="text" name="nome" class="form-control" id="nome" placeholder="Seu nome" required>
+            </div>
+            <div class="mb-3">
+                <label for="email" class="form-label"><i class="bi bi-envelope"></i> E-mail Institucional</label>
+                <input type="email" name="email" class="form-control" id="email" placeholder="seu@email.com" required>
+            </div>
+            <div class="mb-3">
+                <label for="senha" class="form-label"><i class="bi bi-lock"></i> Senha</label>
+                <input type="password" name="senha" class="form-control" id="senha" placeholder="Crie uma senha" required>
+            </div>
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn btn-primary py-2"><i class="bi bi-person-plus"></i> Finalizar Cadastro</button>
+            </div>
+        </form>
+
+        <div class="text-center mt-4">
+            <p class="mb-0">Já tem uma conta? <a href="/login" class="text-decoration-none">Faça Login</a></p>
+        </div>
+    </div>
+
+    <!-- Bootstrap Bundle JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

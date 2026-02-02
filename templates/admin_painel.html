@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Painel Admin - Sistema Águia</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='trabalhison.css') }}">
+    <style>
+        :root { --azul-admin: #001a4d; }
+        header { background-color: var(--azul-admin) !important; }
+        .card-admin { border: none; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .nav-admin { background: #fff; padding: 10px; border-radius: 10px; margin-bottom: 20px; }
+    </style>
+  </head>
+  <body>
+    <header>
+        <div class="d-flex align-items-center">
+            <img src="{{ url_for('static', filename='img/logo_aguia.png') }}" alt="Logo" style="height: 50px; margin-right: 15px;">
+            <h1 class="text-white mb-0">Painel Administrativo</h1>
+        </div>
+        <div class="agendamentos">
+            <span class="text-white me-3"><i class="bi bi-shield-lock"></i> Admin: {{ nome }}</span>
+            <a href="/home" class="btn btn-outline-light"><i class="bi bi-house"></i> Início</a>
+            <a href="/sair" class="btn btn-outline-light"><i class="bi bi-box-arrow-right"></i> Sair</a>
+        </div>
+    </header>
+
+    <main class="container my-4">
+        {% with messages = get_flashed_messages() %}
+          {% if messages %}
+            {% for message in messages %}
+              <div class="alert alert-success alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+              </div>
+            {% endfor %}
+          {% endif %}
+        {% endwith %}
+
+        <div class="row g-4">
+            <!-- CRIAR RESERVA PARA USUÁRIO -->
+            <div class="col-md-4">
+                <div class="card card-admin h-100">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4"><i class="bi bi-plus-square"></i> Criar Reserva p/ Professor</h5>
+                        <form action="/reservar" method="POST">
+                            <div class="mb-3">
+                                <label class="form-label">Selecionar Professor</label>
+                                <select name="usuario_id" class="form-select" required onchange="updateProfessorName(this)">
+                                    <option value="" disabled selected>Escolha um usuário</option>
+                                    {% for user in usuarios %}
+                                        <option value="{{ user.id }}" data-nome="{{ user.nome }}">{{ user.nome }} ({{ user.email }})</option>
+                                    {% endfor %}
+                                </select>
+                                <input type="hidden" name="professor" id="professor_nome_input">
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Sala</label>
+                                <select name="sala" class="form-select" required>
+                                    {% for sala in salas %}
+                                        <option value="{{ sala }}">{{ sala }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Data</label>
+                                <input type="date" name="data" class="form-control" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label">Turno</label>
+                                <select name="turno" class="form-select" required>
+                                    <option value="Manhã">Manhã</option>
+                                    <option value="Tarde">Tarde</option>
+                                    <option value="Noite">Noite</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary w-100">Criar Reserva</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GERENCIAR TODAS AS RESERVAS -->
+            <div class="col-md-8">
+                <div class="card card-admin">
+                    <div class="card-body">
+                        <h5 class="card-title mb-4"><i class="bi bi-table"></i> Todas as Reservas do Sistema</h5>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle">
+                                <thead class="table-dark">
+                                    <tr>
+                                        <th>Professor</th>
+                                        <th>Sala</th>
+                                        <th>Data</th>
+                                        <th>Turno</th>
+                                        <th>Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for reserva in reservas %}
+                                    <tr>
+                                        <td>{{ reserva.professor }}</td>
+                                        <td><span class="badge bg-info text-dark">{{ reserva.sala }}</span></td>
+                                        <td>{{ reserva.data }}</td>
+                                        <td>{{ reserva.turno }}</td>
+                                        <td>
+                                            <button class="btn btn-sm btn-warning" onclick="abrirEdicao('{{ reserva.id }}', '{{ reserva.sala }}', '{{ reserva.data }}', '{{ reserva.turno }}')">
+                                                <i class="bi bi-pencil"></i>
+                                            </button>
+                                            <a href="/admin/cancelar/{{ reserva.id }}" class="btn btn-sm btn-danger" onclick="return confirm('Excluir esta reserva permanentemente?')">
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal de Edição -->
+    <div class="modal fade" id="modalEditar" tabindex="-1" aria-hidden="true">
+      <div class="modal-dialog">
+        <form action="/admin/editar-reserva" method="POST" class="modal-content">
+          <div class="modal-header bg-warning">
+            <h5 class="modal-title">Editar Reserva</h5>
+            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input type="hidden" name="reserva_id" id="edit_reserva_id">
+            <div class="mb-3">
+                <label class="form-label">Mudar Sala</label>
+                <select name="sala" id="edit_sala" class="form-select">
+                    {% for sala in salas %}
+                        <option value="{{ sala }}">{{ sala }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Mudar Data</label>
+                <input type="date" name="data" id="edit_data" class="form-control">
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Mudar Turno</label>
+                <select name="turno" id="edit_turno" class="form-select">
+                    <option value="Manhã">Manhã</option>
+                    <option value="Tarde">Tarde</option>
+                    <option value="Noite">Noite</option>
+                </select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-warning">Salvar Alterações</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        function updateProfessorName(select) {
+            const nome = select.options[select.selectedIndex].getAttribute('data-nome');
+            document.getElementById('professor_nome_input').value = nome;
+        }
+        function abrirEdicao(id, sala, data, turno) {
+            document.getElementById('edit_reserva_id').value = id;
+            document.getElementById('edit_sala').value = sala;
+            document.getElementById('edit_data').value = data;
+            document.getElementById('edit_turno').value = turno;
+            new bootstrap.Modal(document.getElementById('modalEditar')).show();
+        }
+    </script>
+  </body>
+</html>
